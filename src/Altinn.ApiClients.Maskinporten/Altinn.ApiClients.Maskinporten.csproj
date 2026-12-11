@@ -32,6 +32,8 @@
     <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.14" />
     <PackageReference Include="Microsoft.IdentityModel.Tokens" Version="8.23.0" />
     <PackageReference Include="System.IdentityModel.Tokens.Jwt" Version="8.23.0" />
+    <!-- Pin transitive Microsoft.Bcl.Cryptography, a dependency of Microsoft.IdentityModel.Tokens, to a patched version. Remove once Microsoft.IdentityModel.Tokens' own Microsoft.Bcl.Cryptography dependency is at or above the version pinned here. -->
+    <PackageReference Include="Microsoft.Bcl.Cryptography" Version="10.0.16" />
   </ItemGroup>
 
 </Project>
