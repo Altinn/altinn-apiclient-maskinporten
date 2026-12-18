@@ -1,4 +1,5 @@
-# Variants of your own and environment files stay out of Git.
+# Variants of your own stay out of Git, and so does an environment file left from before the agent took its GitHub
+# account from agentctl.
 agent.*.yaml
 .env
 

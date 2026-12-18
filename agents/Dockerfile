@@ -1,5 +1,5 @@
-# The image of the maskinporten-dev agent, built on the agentctl base image. The base carries the agent user, the
-# harnesses at the versions agentctl is tested with, Git, gh, Node.js, Python and the common build tools:
+# The image of the altinn-apiclient-maskinporten-dev agent, built on the agentctl base image. The base carries the agent
+# user, the harnesses at the versions agentctl is tested with, Git, gh, Node.js, Python and the common build tools:
 # https://github.com/digdir/digdir-agents/tree/main/images/agentctl-base
 # Renovate moves the digest, and with it the harness versions.
 FROM ghcr.io/digdir/agentctl-base:ubuntu-26.04@sha256:18cf52e80b6ccebb58fac85af78fea8964e854a310091b4a11ce827283055efb AS minimal

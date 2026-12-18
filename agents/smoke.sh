@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Smoke-tests what the maskinporten-dev image adds to the agentctl base image, inside a freshly built image. The base
-# image and its features are tested where they are built, in digdir/digdir-agents.
+# Smoke-tests what the altinn-apiclient-maskinporten-dev image adds to the agentctl base image, inside a freshly built
+# image. The base image and its features are tested where they are built, in digdir/digdir-agents.
 #
 #   docker run --rm --entrypoint bash -v "$PWD/agents/smoke.sh:/smoke.sh:ro" <image> /smoke.sh
 #
