@@ -1,10 +1,10 @@
-# The maskinporten-dev agent: develops the Altinn.ApiClients.Maskinporten library in a computer of its own with the
-# .NET SDK CI uses, builds, tests and packs it, runs SampleWebApp against Maskinporten's test environment, and opens
-# pull requests without the GitHub token ever entering it. ../README.md says how to set it up.
+# The altinn-apiclient-maskinporten-dev agent: develops the Altinn.ApiClients.Maskinporten library in a computer of its
+# own with the .NET SDK CI uses, builds, tests and packs it, runs SampleWebApp against Maskinporten's test environment,
+# and opens pull requests without the GitHub token ever entering it. ../README.md says how to set it up.
 apiVersion: agents.platform/v1alpha1
 kind: Agent
 metadata:
-  name: maskinporten-dev
+  name: altinn-apiclient-maskinporten-dev
 spec:
   sandbox:
     # The image .github/workflows/agents-images.yaml publishes from ../Dockerfile.
@@ -39,18 +39,12 @@ spec:
     # reconcile adds it.
     - type: codex
       optional: true
-  environment:
-    - name: GIT_USER_NAME
-    - name: GIT_USER_EMAIL
-  secrets:
-    - environment: GITHUB_TOKEN
-      # gh attaches files to pull requests only with a token it recognizes by its prefix.
-      placeholder: github_pat_AGENT_MEDIATED_GITHUB_TOKEN
-      allowedHosts:
-        - github.com
-        - api.github.com
-        - gist.github.com
-        - uploads.github.com
+  # The GitHub account the agent acts as, kept on the host with `agentctl github login default`. The agent gets a
+  # GITHUB_TOKEN placeholder that the host replaces only in requests to GitHub, and Git commits as the account.
+  # Without the login the agent starts, but cannot clone the repository, push or open pull requests.
+  accounts:
+    - type: github
+      login: default
   access:
     - type: ssh
   network:

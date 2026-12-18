@@ -4,7 +4,7 @@ kind: AgentVariant
 extends: agent.yaml
 
 metadata:
-  name: maskinporten-dev-build
+  name: altinn-apiclient-maskinporten-dev-build
 
 spec:
   sandbox:
